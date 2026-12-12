@@ -41,6 +41,58 @@
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:35px;padding:85px 0}.heroaside{margin:0}.skills{grid-template-columns:repeat(2,1fr)}.aboutgrid{grid-template-columns:1fr;gap:20px}.detailgrid{grid-template-columns:1fr}}
 @media(max-width:620px){.wrap{width:calc(100% - 34px)}.nav{height:64px}.navlinks{display:none;position:absolute;top:63px;left:0;right:0;padding:18px 22px;background:#0b0d12f5;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.navlinks.open{display:flex}.menu{display:block}.navright>.button{display:none}.hero{padding:65px 0}.hero h1{font-size:61px}.heroaside{max-width:100%}.section{padding:62px 0}.sectionhead{display:block}.sectionhead>p{margin-top:12px}.projects,.repos{grid-template-columns:1fr}.project{min-height:250px}.skills{grid-template-columns:1fr 1fr}.contactbox{align-items:flex-start;flex-direction:column;padding:23px}.footer{flex-wrap:wrap}.detail{padding-top:40px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Visual direction: Linear precision, Vercel contrast, Raycast utility,
+   Stripe gradients, Framer motion, Resend clarity, Supabase technical detail,
+   Clerk product polish, Apple whitespace and restrained Awwwards experimentation. */
+:root{--accent:#b4c3ff;--radius:14px}
+:root[data-theme="light"]{--accent:#5269c5}
+body{letter-spacing:-.012em}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.22;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+:root[data-theme="light"] body:after{opacity:.42;background-image:linear-gradient(#18213a0b 1px,transparent 1px),linear-gradient(90deg,#18213a0b 1px,transparent 1px)}
+.header{background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom-color:color-mix(in srgb,var(--line) 75%,transparent)}
+.brand{font-size:16px;letter-spacing:-1px}
+.navlinks{gap:26px;font-size:12px}
+.navlinks a{position:relative}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--accent);transition:right .25s}
+.navlinks a:hover:after{right:0}
+.hero{min-height:660px;padding-top:128px;padding-bottom:112px}
+.hero .eyebrow,.sectionhead .eyebrow,.about .eyebrow,.contact .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid var(--line);border-radius:5px;background:color-mix(in srgb,var(--panel) 75%,transparent)}
+.hero .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.hero h1{font-size:clamp(64px,9vw,108px);letter-spacing:-.095em;line-height:.91;margin:29px 0}
+.hero h1 span{background:linear-gradient(110deg,var(--accent),#dce4ff 65%,#8d9be4);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .hero h1 span{background:linear-gradient(110deg,#5269c5,#8395e5);-webkit-background-clip:text;background-clip:text}
+.lead{font-size:15px;max-width:530px}
+.heroaside{border-radius:var(--radius);padding:23px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 94%,var(--accent)),var(--panel));backdrop-filter:blur(20px)}
+.heroaside:after{content:"01 / NOW";display:block;margin-top:22px;padding-top:13px;border-top:1px solid var(--line);font:9px ui-monospace,monospace;letter-spacing:1.2px;color:var(--muted)}
+.button{border-radius:6px;padding:12px 16px}
+.button.solid{background:var(--text);color:var(--bg);border-color:var(--text)}
+:root[data-theme="light"] .button.solid{background:#202a45;color:white;border-color:#202a45}
+.section{padding:94px 0}
+.sectionhead{margin-bottom:36px}
+.sectionhead h2,.about h2,.contact h2{letter-spacing:-.075em}
+.project{min-height:300px;border-radius:var(--radius);padding:26px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 76%,var(--bg)),var(--panel) 72%);box-shadow:inset 0 1px 0 #ffffff08}
+.project:after{content:"";position:absolute;right:24px;top:65px;width:104px;height:104px;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:28px;transform:rotate(18deg);opacity:.28;pointer-events:none;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent 65%)}
+.project:nth-child(2):after{border-radius:50%;transform:scale(.8);background:repeating-linear-gradient(0deg,transparent 0 12px,color-mix(in srgb,var(--accent) 13%,transparent) 13px 14px)}
+.project:nth-child(3):after{border-radius:12px;transform:rotate(45deg) scale(.8);background:linear-gradient(90deg,transparent 48%,color-mix(in srgb,var(--accent) 22%,transparent) 49% 51%,transparent 52%),linear-gradient(0deg,transparent 48%,color-mix(in srgb,var(--accent) 22%,transparent) 49% 51%,transparent 52%)}
+.project h3{position:relative;z-index:1;font-size:29px;letter-spacing:-1.4px}
+.project p{position:relative;z-index:1;max-width:440px}
+.projectfoot{position:relative;z-index:1}
+.projecttype,.tag{border-radius:5px}
+.skill,.repo{border-radius:var(--radius);box-shadow:inset 0 1px 0 #ffffff07}
+.skill{padding:22px}
+.skill h3{letter-spacing:-.35px}
+.aboutgrid{gap:90px}
+.aboutcopy{font-size:14px}
+.repo{padding:17px 19px}
+.contactbox{border-radius:var(--radius);padding:38px;background-image:linear-gradient(115deg,color-mix(in srgb,var(--accent) 8%,transparent),transparent 55%),radial-gradient(ellipse at 92% 0%,#a9b9ff17,transparent 48%)}
+.footer{padding-top:25px}
+.detail-hero{border-radius:var(--radius);box-shadow:inset 0 1px 0 #ffffff08}
+.visual-frame{border-radius:var(--radius)}
+.detail-panel{border-radius:var(--radius)}
+@media(max-width:620px){.hero{min-height:auto;padding:78px 0}.hero h1{font-size:clamp(60px,17vw,82px)}.section{padding:68px 0}.project{min-height:270px}.aboutgrid{gap:25px}.contactbox{padding:25px}}
+@media(prefers-reduced-motion:no-preference){.project,.skill,.repo,.button{will-change:transform}.heroaside{animation:float 8s ease-in-out infinite}.project:nth-child(2){transition-delay:35ms}.project:nth-child(3){transition-delay:70ms}}
+
 </style></head>
 <body><a class="skip" href="#main" data-t="skip">Przejdź do treści</a>
 <header class="header"><nav class="wrap nav" aria-label="Główna nawigacja"><a class="brand" href="./">KUBA<span>.</span></a><div class="navlinks" id="navlinks"><a href="./#projects" data-t="navProjects">Projekty</a><a href="./#areas" data-t="navAreas">Obszary</a><a href="./#about" data-t="navAbout">O mnie</a><a href="./#contact" data-t="navContact">Kontakt</a></div><div class="navright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Włącz jasny motyw" title="Włącz jasny motyw">☼</button><button class="lang" id="lang">EN</button><a class="button" href="https://github.com/J3KUB1" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="menu" id="menu" aria-label="Otwórz menu" aria-expanded="false">MENU</button></div></nav></header>
