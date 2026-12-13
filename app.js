@@ -83,19 +83,9 @@ $("themeToggle").addEventListener("click",()=>{localStorage.setItem("portfolio-t
 (()=>{
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const progress=document.createElement("div");progress.id="scrollProgress";document.body.appendChild(progress);
- const glow=document.createElement("div");glow.className="pointer-glow";document.body.appendChild(glow);
  let ticking=false;
  const updateScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";ticking=false};
  addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});updateScroll();
- if(!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches){
-  let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
-  addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY},{passive:true});
-  const follow=()=>{cx+=(x-cx)*.12;cy+=(y-cy)*.12;glow.style.transform="translate3d("+(cx-220)+"px,"+(cy-220)+"px,0)";requestAnimationFrame(follow)};follow();
-  document.querySelectorAll(".project").forEach(card=>{
-   card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;card.style.transform="translateY(-5px) perspective(850px) rotateX("+(-py*3)+"deg) rotateY("+(px*3)+"deg)"});
-   card.addEventListener("pointerleave",()=>{card.style.transform=""});
-  });
- }
  if(!reduce&&"IntersectionObserver"in window){initStagger(document)}
 })();
 
@@ -198,62 +188,36 @@ $("themeToggle").addEventListener("click",()=>{localStorage.setItem("portfolio-t
 })();
 
 
-/* Cursor distortion, depth field, magnetic particles, displacement and bloom */
-(()=> {
+/* Event-driven depth effects: no permanent animation loops. */
+(()=>{
  const layer=document.querySelector(".ambient-motion");
- if(!layer)return;
- const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!layer||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
  const orbA=document.createElement("i"),orbB=document.createElement("i"),band=document.createElement("i");
  orbA.className="depth-orb orb-a";orbB.className="depth-orb orb-b";band.className="displacement-band";
  layer.append(orbA,orbB,band);
- if(reduce)return;
- let tx=innerWidth*.5,ty=innerHeight*.4,x=tx,y=ty,scrollY0=scrollY,lastGlitch=0;
- const particles=[...layer.querySelectorAll(".ambient-particle")];
- const move=e=>{tx=e.clientX;ty=e.clientY};
- if(fine)addEventListener("pointermove",move,{passive:true});
- let frame=0;
- const animate=()=>{
-  frame=requestAnimationFrame(animate);
-  x+=(tx-x)*.075;y+=(ty-y)*.075;
-  const nx=x/innerWidth-.5,ny=y/innerHeight-.5;
-  layer.style.setProperty("--depth-x",(nx*18).toFixed(2)+"px");
-  layer.style.setProperty("--depth-y",(ny*14).toFixed(2)+"px");
-  orbA.style.transform="translate3d("+(-nx*34)+"px,"+(-ny*28)+"px,"+(Math.abs(nx)*18)+"px) rotate("+ (nx*8)+"deg)";
-  orbB.style.transform="translate3d("+(nx*22)+"px,"+(ny*20)+"px,"+(Math.abs(ny)*12)+"px)";
-  const sy=scrollY;
-  if(Math.abs(sy-scrollY0)>1){layer.style.setProperty("--scroll-depth",Math.min(24,sy*.018)+"px");scrollY0=sy}
- };
- if(fine)animate();
- // Magnetic particle field: particles drift toward the pointer inside a soft radius.
- particles.forEach((p,i)=>{
-  const baseX=parseFloat(p.style.left)||50,baseY=parseFloat(p.style.top)||50;
-  p.dataset.baseX=baseX;p.dataset.baseY=baseY;p.dataset.phase=i*.7;
- });
- let magnetFrame=0;
- const magnet=()=>{
-  magnetFrame=requestAnimationFrame(magnet);
-  if(!fine||document.hidden)return;
-  particles.forEach(p=>{
-   const bx=innerWidth*(Number(p.dataset.baseX)/100),by=innerHeight*(Number(p.dataset.baseY)/100);
-   const dx=x-bx,dy=y-by,d=Math.hypot(dx,dy),force=Math.max(0,1-d/230);
-   const sign=(Number(p.dataset.phase)%2?1:-1);
-   p.style.translate=(dx/(d||1)*force*sign*22).toFixed(1)+"px "+(dy/(d||1)*force*sign*22).toFixed(1)+"px";
-  });
- };
- if(fine)magnet();
- // Brief digital displacement flashes, intentionally infrequent.
+ if(fine){
+  let last=0;
+  addEventListener("pointermove",e=>{
+   const now=performance.now();if(now-last<24)return;last=now;
+   const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
+   layer.style.setProperty("--depth-x",(nx*18).toFixed(1)+"px");
+   layer.style.setProperty("--depth-y",(ny*14).toFixed(1)+"px");
+   orbA.style.transform="translate3d("+(-nx*34)+"px,"+(-ny*28)+"px,0) rotate("+(nx*8)+"deg)";
+   orbB.style.transform="translate3d("+(nx*22)+"px,"+(ny*20)+"px,0)";
+  },{passive:true});
+ }
+ let glitchTimer;
  const glitch=()=>{
   if(document.hidden)return;
-  const top=Math.random()*Math.max(1,innerHeight);
-  band.style.top=top+"px";
+  band.style.top=(Math.random()*Math.max(1,innerHeight))+"px";
   layer.classList.remove("displacing");void layer.offsetWidth;layer.classList.add("displacing");
   setTimeout(()=>layer.classList.remove("displacing"),450);
-  setTimeout(glitch,12000+Math.random()*11000);
+  glitchTimer=setTimeout(glitch,16000+Math.random()*12000);
  };
- setTimeout(glitch,7000);
+ glitchTimer=setTimeout(glitch,10000);
  document.addEventListener("visibilitychange",()=>{
-  if(document.hidden){cancelAnimationFrame(frame);cancelAnimationFrame(magnetFrame)}
-  else if(fine){animate();magnet()}
+  if(document.hidden){clearTimeout(glitchTimer);layer.classList.remove("displacing")}
+  else glitchTimer=setTimeout(glitch,12000);
  });
-})();
+})(););
