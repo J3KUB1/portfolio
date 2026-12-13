@@ -924,3 +924,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
  .ambient-motion:before,.ambient-motion .volumetric-light{animation:none!important}
  .pointer-glow{display:none!important}
 }
+
+/* Contextual cursor and active navigation state */
+.cursor-orbit{position:fixed;left:0;top:0;width:30px;height:30px;border:1px solid rgba(197,237,118,.72);border-radius:50%;pointer-events:none;z-index:1000;opacity:0;transition:width .22s ease,height .22s ease,border-color .22s ease,background .22s ease,opacity .2s ease;will-change:transform}
+body:has(.cursor-orbit) .cursor-orbit{opacity:1}
+.cursor-orbit[data-mode="link"]{width:44px;height:44px;background:rgba(197,237,118,.07);border-color:var(--accent)}
+.cursor-orbit[data-mode="view"]{width:62px;height:62px;background:rgba(197,237,118,.09);border-color:var(--accent)}
+.navlinks a.is-current{color:var(--text)}
+.navlinks a.is-current:after{right:0}
+@media(hover:none),(pointer:coarse){.cursor-orbit{display:none!important}}
+@media(prefers-reduced-motion:reduce){.cursor-orbit{display:none!important}}
