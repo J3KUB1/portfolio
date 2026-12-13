@@ -530,6 +530,62 @@ body{font-size:15px;line-height:1.75;letter-spacing:-.018em}
 @media(max-width:850px){.credential-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.credential-card{grid-template-columns:1fr;gap:10px;padding:18px}.credential-top{grid-column:1}.credential-badge{min-height:250px}.credential-copy h3{font-size:18px}}
 :root[data-theme="light"] .credential-card{background:linear-gradient(145deg,#fff,#edf0f7)}
+
+/* Expanded atmospheric background */
+.ambient-motion{opacity:1!important;isolation:isolate}
+.ambient-motion:before,.ambient-motion:after{content:"";position:absolute;inset:0;pointer-events:none}
+.ambient-motion:before{
+ background:
+  radial-gradient(ellipse 42% 34% at 12% 13%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 74%),
+  radial-gradient(ellipse 36% 42% at 88% 22%,rgba(73,116,255,.13),transparent 74%),
+  radial-gradient(ellipse 42% 34% at 54% 76%,rgba(126,91,210,.10),transparent 76%),
+  radial-gradient(ellipse 28% 28% at 94% 88%,rgba(75,177,170,.08),transparent 74%),
+  linear-gradient(118deg,transparent 0 34%,rgba(145,164,255,.035) 48%,transparent 62%);
+ background-size:150% 150%,145% 145%,150% 150%,130% 130%,200% 200%;
+ background-position:0% 0%,100% 10%,50% 100%,100% 100%,0% 50%;
+ animation:atmosphere-shift 34s ease-in-out infinite alternate;
+ opacity:.95
+}
+.ambient-motion:after{
+ inset:0;
+ background-image:
+  linear-gradient(color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),
+  linear-gradient(90deg,color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),
+  radial-gradient(circle,color-mix(in srgb,var(--accent) 34%,transparent) .8px,transparent 1px);
+ background-size:84px 84px,84px 84px,34px 34px;
+ background-position:center top,center top,17px 13px;
+ opacity:.32;
+ mask-image:radial-gradient(ellipse 90% 78% at 50% 28%,#000 0%,transparent 88%);
+}
+.ambient-blob{filter:blur(105px)!important;mix-blend-mode:screen;opacity:.17!important}
+.ambient-blob.one{width:min(48vw,700px);top:-24%;left:-16%}
+.ambient-blob.two{width:min(46vw,660px);right:-20%;top:18%;opacity:.15!important}
+.ambient-blob.three{width:min(50vw,720px);left:25%;bottom:-48%;opacity:.12!important}
+.ambient-orbit{width:min(64vw,820px);right:-19%;top:0%;opacity:.62;border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.ambient-orbit:before,.ambient-orbit:after{border-color:color-mix(in srgb,var(--text) 13%,transparent)}
+.ambient-orbit i{width:8px;height:8px;box-shadow:0 0 22px 4px color-mix(in srgb,var(--accent) 55%,transparent)}
+.ambient-particle{width:3px;height:3px;opacity:0;box-shadow:0 0 14px 2px color-mix(in srgb,var(--accent) 75%,transparent)}
+@keyframes atmosphere-shift{0%{background-position:0% 0%,100% 10%,50% 100%,100% 100%,0% 50%}100%{background-position:18% 12%,82% 26%,62% 82%,82% 76%,100% 50%}}
+:root[data-theme="light"] .ambient-motion:before{
+ background:
+  radial-gradient(ellipse 42% 34% at 12% 13%,rgba(83,105,189,.16),transparent 74%),
+  radial-gradient(ellipse 36% 42% at 88% 22%,rgba(63,142,177,.12),transparent 74%),
+  radial-gradient(ellipse 42% 34% at 54% 76%,rgba(130,92,190,.09),transparent 76%),
+  radial-gradient(ellipse 28% 28% at 94% 88%,rgba(67,145,119,.08),transparent 74%),
+  linear-gradient(118deg,transparent 0 34%,rgba(83,105,189,.035) 48%,transparent 62%);
+}
+:root[data-theme="light"] .ambient-motion:after{opacity:.22}
+:root[data-theme="light"] .ambient-blob{mix-blend-mode:multiply;opacity:.09!important}
+@media(max-width:700px){
+ .ambient-motion:after{background-size:64px 64px,64px 64px,30px 30px;opacity:.2}
+ .ambient-orbit{width:110vw;right:-58%;top:8%;opacity:.34}
+ .ambient-blob{filter:blur(76px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ambient-motion:before{animation:none!important}
+ .ambient-blob{filter:blur(70px)!important}
+}
+
 </style></head>
 <body><a class="skip" href="#main" data-t="skip">Przejdź do treści</a>
 <header class="header"><nav class="wrap nav" aria-label="Główna nawigacja"><a class="brand" href="./">KUBA<span>.</span></a><div class="navlinks" id="navlinks"><a href="./#projects" data-t="navProjects">Projekty</a><a href="./#areas" data-t="navAreas">Obszary</a><a href="./#certifications" data-t="navCertifications">Certyfikaty</a><a href="./#about" data-t="navAbout">O mnie</a><a href="./#contact" data-t="navContact">Kontakt</a></div><div class="navright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Włącz jasny motyw" title="Włącz jasny motyw">☼</button><button class="lang" id="lang" type="button" aria-label="Zmień język na angielski">EN</button><a class="button" href="https://github.com/J3KUB1" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="menu" id="menu" type="button" aria-label="Otwórz menu" aria-controls="navlinks" aria-expanded="false">MENU</button></div></nav></header>
