@@ -1037,3 +1037,69 @@ body:has(.cursor-orbit) .cursor-orbit{opacity:1}
   .ambient-motion .displacement-band { opacity: .22; }
   .hero:after { filter: blur(55px); }
 }
+
+
+/* Final mobile art direction and performance pass */
+@media (max-width:760px){
+ :root{--mobile-gutter:22px}
+ html,body{max-width:100%;overflow-x:clip}
+ body{font-size:14px}
+ body:before,body:after{opacity:.35}
+ .ambient-motion,.ambient-motion *{animation:none!important}
+ .ambient-motion .ambient-field,.ambient-motion .ambient-particle,.ambient-motion .ambient-orbit,.ambient-motion .depth-orb,.ambient-motion .displacement-band,.volumetric-light{display:none!important}
+ .pointer-glow,.cursor-orbit{display:none!important}
+ .wrap{width:calc(100% - var(--mobile-gutter)*2)}
+ .hero{display:flex;flex-direction:column;align-items:stretch;min-height:unset}
+ .hero>div:first-child{width:100%}
+ .hero h1{max-width:11ch;text-wrap:balance}
+ .heroaside{margin:0;width:100%}
+ .sectionhead{display:grid;grid-template-columns:1fr;gap:12px}
+ .sectionhead>p{max-width:42ch}
+ .project{width:100%;min-width:0}
+ .project:after{pointer-events:none}
+ .project h3{max-width:75%}
+ .project p{max-width:52ch}
+ .projectfoot{flex-wrap:wrap}
+ .tags{min-width:0}
+ .tag{white-space:nowrap}
+ .skills{align-items:stretch}
+ .skill{min-width:0;overflow-wrap:anywhere}
+ .aboutgrid,.detail-content,.aboutcopy,.detail-panel,.detail-side{min-width:0}
+ .contactbox{align-items:stretch}
+ .contactbox>div{min-width:0}
+ .contactbox .button{align-self:stretch}
+ .footer>*{max-width:100%;overflow-wrap:anywhere}
+ .detail-hero,.detail-copy{min-width:0}
+ .detail h1{max-width:100%;font-size:clamp(40px,12vw,58px)}
+ .detail-actions .button{min-width:0}
+ .visual-frame{max-width:100%}
+ .reveal,.motion-item{opacity:1!important;transform:none!important}
+}
+@media(max-width:430px){
+ :root{--mobile-gutter:18px}
+ .nav{height:60px}.brand{font-size:14px}.navright{gap:5px}
+ .lang,.theme-toggle,.menu{min-height:36px;padding:7px 8px}
+ .navlinks{top:59px}
+ .hero{padding:54px 0 46px;gap:23px}
+ .hero h1{font-size:clamp(43px,13.5vw,56px);letter-spacing:-.09em}
+ .heroactions{display:grid;grid-template-columns:1fr 1fr}
+ .heroactions .button{justify-content:center;padding-inline:8px}
+ .heroaside{padding:16px}
+ .section{padding:48px 0}
+ .sectionhead h2,.about h2,.contact h2{font-size:32px}
+ .project{padding:17px}.project h3{font-size:22px;max-width:78%}
+ .project:after{width:54px;height:54px;right:15px}
+ .skills{gap:7px}.skill{padding:13px 11px}
+ .skill h3{font-size:11px}.skill p{font-size:10px}
+ .repo{gap:8px;padding:12px}
+ .contactbox{padding:17px}
+ .detail-hero{padding:19px 15px}
+ .detail h1{font-size:clamp(38px,11.5vw,50px)}
+ .detail-panel{padding:16px}
+}
+@media(max-width:350px){
+ :root{--mobile-gutter:14px}
+ .heroactions,.skills{grid-template-columns:1fr}
+ .projecthead{align-items:flex-start}
+ .projecttype{max-width:58%;text-align:right}
+}
