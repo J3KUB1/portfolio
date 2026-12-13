@@ -7,7 +7,7 @@ if(fine){
  const cursor=document.createElement("div");cursor.className="cursor-orbit";cursor.setAttribute("aria-hidden","true");document.body.append(cursor);
  let x=-100,y=-100,cx=x,cy=y,raf=0,mode="";
  const move=e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(tick)};
- function tick(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cursor.style.transform="translate3d("+cx+"px,"+cy+"px,0) translate(-50%,-50%)";raf=requestAnimationFrame(tick)}
+ function tick(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cursor.style.transform="translate3d("+cx+"px,"+cy+"px,0) translate(-50%,-50%)";if(Math.abs(x-cx)+Math.abs(y-cy)>.15)raf=requestAnimationFrame(tick);else raf=0}
  const setMode=e=>{const el=e.target.closest("a,button,[role=button],.project");const next=el?(el.classList.contains("project")?"view":"link"):"";if(next!==mode){mode=next;cursor.dataset.mode=mode}};
  addEventListener("pointermove",move,{passive:true});document.addEventListener("pointerover",setMode,{passive:true});
  document.addEventListener("pointerout",e=>{if(!e.relatedTarget)cursor.dataset.mode=""},{passive:true});
