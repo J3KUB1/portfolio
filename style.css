@@ -934,3 +934,106 @@ body:has(.cursor-orbit) .cursor-orbit{opacity:1}
 .navlinks a.is-current:after{right:0}
 @media(hover:none),(pointer:coarse){.cursor-orbit{display:none!important}}
 @media(prefers-reduced-motion:reduce){.cursor-orbit{display:none!important}}
+
+
+/* Mobile refinement: compact, readable and touch-first */
+@media (max-width: 620px) {
+  html { scroll-padding-top: 68px; }
+  body { font-size: 14px; }
+  .wrap { width: min(100% - 36px, 520px); }
+  .header { position: sticky; top: 0; }
+  .nav { height: 62px; gap: 10px; }
+  .brand { font-size: 15px; }
+  .navright { gap: 7px; }
+  .lang, .theme-toggle, .menu { min-height: 38px; padding: 8px 10px; }
+  .navlinks {
+    top: 61px; left: 10px; right: 10px; padding: 12px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: color-mix(in srgb, var(--panel) 96%, transparent);
+    box-shadow: 0 18px 50px #0008; gap: 2px;
+  }
+  .navlinks a { padding: 12px 10px; border-radius: 7px; }
+  .navlinks a:active { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .hero { min-height: auto; padding: 68px 0 58px; gap: 28px; }
+  .hero h1 { font-size: clamp(49px, 14vw, 66px); line-height: .96; letter-spacing: -.085em; margin: 22px 0 18px; }
+  .hero .eyebrow { font-size: 9px; letter-spacing: 1.1px; }
+  .lead { font-size: 13px; line-height: 1.8; }
+  .heroactions { gap: 9px; margin-top: 22px; }
+  .button { min-height: 43px; padding: 11px 13px; font-size: 11px; }
+  .heroaside { max-width: none; width: 100%; padding: 18px; animation: none; }
+  .heroaside:after { margin-top: 15px; }
+  .section { padding: 58px 0; }
+  .sectionhead { margin-bottom: 22px; }
+  .sectionhead h2, .about h2, .contact h2 { font-size: clamp(30px, 9vw, 39px); line-height: 1.06; }
+  .sectionhead > p { font-size: 12px; line-height: 1.75; }
+  .projects, .repos { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .project {
+    min-height: 0; padding: 19px; border-radius: 12px;
+    transform: none !important; box-shadow: none;
+  }
+  .project:after { width: 66px; height: 66px; top: 60px; right: 18px; opacity: .18; }
+  .project h3 { font-size: 23px; margin: 25px 0 8px; }
+  .project p { font-size: 12px; line-height: 1.75; }
+  .projectfoot { padding-top: 16px; align-items: center; }
+  .tags { gap: 5px; }
+  .tag { font-size: 8px; padding: 4px 6px; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .skill { padding: 15px 13px; min-width: 0; }
+  .skill h3 { font-size: 12px; margin: 14px 0 5px; }
+  .skill p { font-size: 10px; line-height: 1.6; }
+  .aboutgrid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .aboutcopy { font-size: 12px; line-height: 1.85; }
+  .repo { padding: 14px; min-width: 0; }
+  .repo strong { font-size: 11px; overflow-wrap: anywhere; }
+  .contactbox { padding: 20px; gap: 18px; }
+  .contactbox .button { width: 100%; justify-content: center; }
+  .footer { padding: 20px 0 25px; flex-direction: column; gap: 8px; font-size: 9px; }
+  .detail { padding: 22px 0 60px; }
+  .detail-hero { padding: 22px 17px; gap: 12px; }
+  .detail h1 { font-size: clamp(42px, 12vw, 56px); overflow-wrap: anywhere; }
+  .detaillead { font-size: 12px; line-height: 1.8; }
+  .project-visual { min-height: 185px; }
+  .visual-frame { min-height: 190px; }
+  .collectr-art, .energy-art, .logic-art { height: 165px; }
+  .mini-card { width: 82px; height: 120px; }
+  .detail-content { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .detail-panel { padding: 19px; }
+  .detail-panel h2 { font-size: 20px; }
+  .detail-panel > p { font-size: 12px; }
+  .feature-list { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .feature-list li { font-size: 10px; padding: 11px 11px 11px 31px; }
+  .detail-side { display: flex; flex-direction: column; }
+  .detail-actions { gap: 8px; }
+  .detail-actions .button { flex: 1 1 auto; justify-content: center; }
+  .reveal { transform: translateY(12px); }
+}
+
+/* Narrow phones */
+@media (max-width: 380px) {
+  .wrap { width: calc(100% - 28px); }
+  .navright { gap: 5px; }
+  .lang, .theme-toggle, .menu { padding: 7px 8px; font-size: 10px; }
+  .hero h1 { font-size: 48px; }
+  .heroactions .button { flex: 1 1 100%; justify-content: center; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
+  .project { padding: 16px; }
+  .projecttype { font-size: 8px; }
+  .contactbox { padding: 17px; }
+}
+
+/* Touch devices: remove desktop-only hover and cursor effects */
+@media (hover: none), (pointer: coarse) {
+  .project:hover, .skill:hover, .repo:hover { transform: none; box-shadow: none; }
+  .project:before { display: none; }
+  .pointer-glow, .custom-cursor, .cursor-ring { display: none !important; }
+  .project, .skill, .repo, .button, .visual-frame { transition-duration: .16s; }
+  .project:active, .repo:active, .skill:active { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+}
+
+/* Save battery and keep the interface calm when the tab is backgrounded */
+@media (max-width: 800px) {
+  .ambient-motion .ambient-field, .ambient-motion .ambient-particle,
+  .ambient-motion .ambient-orbit, .ambient-motion .depth-orb,
+  .ambient-motion .displacement-band { opacity: .22; }
+  .hero:after { filter: blur(55px); }
+}
