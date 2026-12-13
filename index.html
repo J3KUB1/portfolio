@@ -603,6 +603,25 @@ body{font-size:15px;line-height:1.75;letter-spacing:-.018em}
 @media(max-width:700px){.ambient-motion canvas.ambient-field{opacity:.42}.ambient-motion .volumetric-light{opacity:.3}}
 @media(prefers-reduced-motion:reduce){.ambient-motion .volumetric-light{animation:none}.hero h1 span.glitch-active:before,.hero h1 span.glitch-active:after{animation:none}}
 
+
+/* Interactive spatial effects */
+.ambient-motion{perspective:1000px;transform-style:preserve-3d}
+.ambient-motion:before{transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),0)}
+.ambient-motion:after{transform:translate3d(calc(var(--depth-x,0px)*-.35),calc(var(--depth-y,0px)*-.35),0)}
+.ambient-motion .ambient-field{filter:drop-shadow(0 0 5px #91aaff24)}
+.ambient-motion .volumetric-light{filter:blur(42px) saturate(1.2);mix-blend-mode:screen}
+.ambient-motion .ambient-particle{filter:drop-shadow(0 0 5px #9db5ff);will-change:transform}
+.ambient-motion .depth-orb{position:absolute;width:clamp(110px,17vw,260px);aspect-ratio:1;border:1px solid #a9b9ff20;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b5c6ff12,transparent 58%);box-shadow:inset 0 0 45px #a9b9ff0a,0 0 65px #758cff0a;pointer-events:none;will-change:transform;backdrop-filter:blur(1px)}
+.ambient-motion .depth-orb:before,.ambient-motion .depth-orb:after{content:"";position:absolute;inset:12%;border:1px solid #a9b9ff18;border-radius:50%;transform:rotateX(68deg) rotateZ(25deg)}
+.ambient-motion .depth-orb:after{inset:25%;transform:rotateY(68deg) rotateZ(-28deg)}
+.ambient-motion .depth-orb.orb-a{top:17%;right:9%}
+.ambient-motion .depth-orb.orb-b{bottom:8%;left:5%;width:clamp(75px,11vw,165px);opacity:.55}
+.ambient-motion .displacement-band{position:absolute;left:0;right:0;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#a9b9ff66,transparent);filter:drop-shadow(0 0 7px #9db5ff);pointer-events:none}
+.ambient-motion.displacing .displacement-band{animation:displacement-flash .42s steps(2,end)}
+@keyframes displacement-flash{0%{opacity:0;transform:translateX(-2%)}20%{opacity:.8;transform:translateX(1.5%)}45%{opacity:.3;transform:translateX(-1%)}100%{opacity:0;transform:translateX(0)}}
+.ambient-motion .ambient-field{mix-blend-mode:screen}
+@media(max-width:700px){.ambient-motion .depth-orb{opacity:.22}.ambient-motion .ambient-field{filter:none}}
+@media(prefers-reduced-motion:reduce){.ambient-motion .depth-orb,.ambient-motion .displacement-band{display:none!important}.ambient-motion:before,.ambient-motion:after{transform:none!important}}
 </style></head>
 <body><a class="skip" href="#main" data-t="skip">Przejdź do treści</a>
 <header class="header"><nav class="wrap nav" aria-label="Główna nawigacja"><a class="brand" href="./">KUBA<span>.</span></a><div class="navlinks" id="navlinks"><a href="./#projects" data-t="navProjects">Projekty</a><a href="./#areas" data-t="navAreas">Obszary</a><a href="./#certifications" data-t="navCertifications">Certyfikaty</a><a href="./#about" data-t="navAbout">O mnie</a><a href="./#contact" data-t="navContact">Kontakt</a></div><div class="navright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Włącz jasny motyw" title="Włącz jasny motyw">☼</button><button class="lang" id="lang" type="button" aria-label="Zmień język na angielski">EN</button><a class="button" href="https://github.com/J3KUB1" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="menu" id="menu" type="button" aria-label="Otwórz menu" aria-controls="navlinks" aria-expanded="false">MENU</button></div></nav></header>
@@ -797,7 +816,7 @@ $("themeToggle").addEventListener("click",()=>{localStorage.setItem("portfolio-t
  document.addEventListener("pointerout",e=>{const frame=e.target.closest(".visual-frame");if(frame&&!frame.contains(e.relatedTarget))frame.style.transform=""});
 })();
 
-</script><script type="text/javascript" async src="https://cdn.credly.com/assets/utilities/embed.js">
+</script><script type="text/javascript" async src="https://cdn.credly.com/assets/utilities/embed.js"></script><script>
 /* Neural network, digital rain, reactive grid and parallax */
 (()=>{
  const layer=document.querySelector(".ambient-motion"),canvas=layer&&layer.querySelector(".ambient-field");
@@ -849,4 +868,64 @@ $("themeToggle").addEventListener("click",()=>{localStorage.setItem("portfolio-t
  if(word){word.dataset.glitch=word.textContent.trim();if(!reduce){const trigger=()=>{word.classList.add("glitch-active");setTimeout(()=>word.classList.remove("glitch-active"),260)};word.addEventListener("pointerenter",trigger);const schedule=()=>{setTimeout(()=>{if(!document.hidden)trigger();schedule()},9000+Math.random()*7000)};schedule()}}
 })();
 
+
+/* Cursor distortion, depth field, magnetic particles, displacement and bloom */
+(()=> {
+ const layer=document.querySelector(".ambient-motion");
+ if(!layer)return;
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+ const orbA=document.createElement("i"),orbB=document.createElement("i"),band=document.createElement("i");
+ orbA.className="depth-orb orb-a";orbB.className="depth-orb orb-b";band.className="displacement-band";
+ layer.append(orbA,orbB,band);
+ if(reduce)return;
+ let tx=innerWidth*.5,ty=innerHeight*.4,x=tx,y=ty,scrollY0=scrollY,lastGlitch=0;
+ const particles=[...layer.querySelectorAll(".ambient-particle")];
+ const move=e=>{tx=e.clientX;ty=e.clientY};
+ if(fine)addEventListener("pointermove",move,{passive:true});
+ let frame=0;
+ const animate=()=>{
+  frame=requestAnimationFrame(animate);
+  x+=(tx-x)*.075;y+=(ty-y)*.075;
+  const nx=x/innerWidth-.5,ny=y/innerHeight-.5;
+  layer.style.setProperty("--depth-x",(nx*18).toFixed(2)+"px");
+  layer.style.setProperty("--depth-y",(ny*14).toFixed(2)+"px");
+  orbA.style.transform="translate3d("+(-nx*34)+"px,"+(-ny*28)+"px,"+(Math.abs(nx)*18)+"px) rotate("+ (nx*8)+"deg)";
+  orbB.style.transform="translate3d("+(nx*22)+"px,"+(ny*20)+"px,"+(Math.abs(ny)*12)+"px)";
+  const sy=scrollY;
+  if(Math.abs(sy-scrollY0)>1){layer.style.setProperty("--scroll-depth",Math.min(24,sy*.018)+"px");scrollY0=sy}
+ };
+ if(fine)animate();
+ // Magnetic particle field: particles drift toward the pointer inside a soft radius.
+ particles.forEach((p,i)=>{
+  const baseX=parseFloat(p.style.left)||50,baseY=parseFloat(p.style.top)||50;
+  p.dataset.baseX=baseX;p.dataset.baseY=baseY;p.dataset.phase=i*.7;
+ });
+ let magnetFrame=0;
+ const magnet=()=>{
+  magnetFrame=requestAnimationFrame(magnet);
+  if(!fine||document.hidden)return;
+  particles.forEach(p=>{
+   const bx=innerWidth*(Number(p.dataset.baseX)/100),by=innerHeight*(Number(p.dataset.baseY)/100);
+   const dx=x-bx,dy=y-by,d=Math.hypot(dx,dy),force=Math.max(0,1-d/230);
+   const sign=(Number(p.dataset.phase)%2?1:-1);
+   p.style.translate=(dx/(d||1)*force*sign*22).toFixed(1)+"px "+(dy/(d||1)*force*sign*22).toFixed(1)+"px";
+  });
+ };
+ if(fine)magnet();
+ // Brief digital displacement flashes, intentionally infrequent.
+ const glitch=()=>{
+  if(document.hidden)return;
+  const top=Math.random()*Math.max(1,innerHeight);
+  band.style.top=top+"px";
+  layer.classList.remove("displacing");void layer.offsetWidth;layer.classList.add("displacing");
+  setTimeout(()=>layer.classList.remove("displacing"),450);
+  setTimeout(glitch,12000+Math.random()*11000);
+ };
+ setTimeout(glitch,7000);
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){cancelAnimationFrame(frame);cancelAnimationFrame(magnetFrame)}
+  else if(fine){animate();magnet()}
+ });
+})();
 </script></body></html>
