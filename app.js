@@ -1,4 +1,5 @@
 
+let githubEventsCache=null,githubEventsRequest=null;
 const projects=[
 {id:"collectr",name:"COLLECTR",type:"W trakcie rozwoju",enType:"In development",desc:"Projekt platformy do tworzenia i kolekcjonowania fizycznych kart. Zakłada narzędzia do przygotowania kart do druku, unikalne kody oraz cyfrową kolekcję użytkownika.",enDesc:"A platform concept for creating and collecting physical cards, with print preparation, unique codes and a digital collection for each user.",tags:["WEB","PRODUCT DESIGN"],goal:"Połączenie fizycznych kart z prostym systemem ich identyfikacji i kolekcjonowania.",enGoal:"Connecting physical cards with a straightforward identification and collection system.",features:["Projektowanie i przygotowanie kart do druku","Unikalne kody przypisane do kart","Kolekcje użytkowników","Funkcje dla twórców"],enFeatures:["Card design and print preparation","Unique codes assigned to cards","User collections","Creator features"],repo:"collectr"},
 {id:"energyroom-3d",name:"EnergyRoom 3D",type:"Projekt zespołowy",enType:"Team project",desc:"Interaktywny projekt edukacyjny poświęcony energii. Łączy wizualizację 3D z analizą zużycia, kosztów w PLN i szacowanej emisji CO₂.",enDesc:"An interactive educational project about energy. It combines 3D visualization with analysis of consumption, costs in PLN and estimated CO₂ emissions.",tags:["3D","ENERGY","SIMULATION"],goal:"Pokazanie zależności między zużyciem energii, kosztami i wpływem na środowisko w przystępnej formie.",enGoal:"Explaining the relationship between energy use, cost and environmental impact in an accessible way.",features:["Wizualizacja zużycia energii","Koszty wyrażone w PLN/kWh","Szacowanie emisji CO₂","Wskazówki dotyczące efektywności energetycznej"],enFeatures:["Energy consumption visualization","Costs expressed in PLN/kWh","Estimated CO₂ emissions","Energy efficiency insights"],repo:"energyroom3d"},
@@ -49,9 +50,11 @@ function initSkillMap(){const map=$("skillMap");if(!map||map.dataset.ready)retur
 async function loadGithubActivity(){
  const box=$("githubActivity");if(!box)return;box.setAttribute("aria-busy","true");
  try{
-  const response=await fetch("https://api.github.com/users/J3KUB1/events/public?per_page=30");
-  if(!response.ok)throw Error("GitHub Events API unavailable");
-  const events=await response.json();
+  if(!githubEventsCache){
+   if(!githubEventsRequest)githubEventsRequest=fetch("https://api.github.com/users/J3KUB1/events/public?per_page=30").then(response=>{if(!response.ok)throw Error("GitHub Events API unavailable");return response.json()}).then(data=>(githubEventsCache=data,data)).finally(()=>{githubEventsRequest=null});
+   await githubEventsRequest;
+  }
+  const events=githubEventsCache;
   const labels={PushEvent:["PUSH","Wypchnął zmiany","Pushed changes"],CreateEvent:["CREATE","Utworzył","Created"],PullRequestEvent:["PULL REQUEST","Zaktualizował pull request","Updated pull request"],IssuesEvent:["ISSUE","Zaktualizował issue","Updated issue"],ReleaseEvent:["RELEASE","Opublikował wydanie","Published a release"],WatchEvent:["STAR","Dodał gwiazdkę","Starred"],ForkEvent:["FORK","Utworzył fork","Created a fork"]};
   const items=events.filter(e=>labels[e.type]).slice(0,6);box.replaceChildren();
   if(!items.length){const p=document.createElement("p");p.className="error";p.textContent=lang==="pl"?"Brak dostępnych publicznych zdarzeń.":"No public events available.";box.append(p);return}
