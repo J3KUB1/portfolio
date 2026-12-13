@@ -657,3 +657,116 @@ body>*:not(.ambient-motion){position:relative;z-index:2}
  .ambient-motion .ambient-particle{opacity:.18!important}
  .ambient-motion .ambient-blob{filter:blur(70px)!important}
 }
+
+
+/* Cinematic ambient background upgrade */
+.ambient-motion{
+ isolation:isolate!important;
+ background:
+  radial-gradient(ellipse at 14% 18%,rgba(82,111,255,.16),transparent 34%),
+  radial-gradient(ellipse at 84% 12%,rgba(130,87,255,.13),transparent 32%),
+  radial-gradient(ellipse at 72% 78%,rgba(36,180,190,.09),transparent 36%),
+  radial-gradient(ellipse at 42% 112%,rgba(84,105,189,.12),transparent 38%),
+  linear-gradient(135deg,#080b14 0%,#0b1020 48%,#080d15 100%)!important;
+}
+.ambient-motion:before{
+ content:""!important;position:absolute!important;inset:-18%!important;
+ background:
+  radial-gradient(ellipse 42% 28% at 18% 24%,rgba(79,112,255,.23),transparent 72%),
+  radial-gradient(ellipse 34% 26% at 78% 18%,rgba(154,91,255,.18),transparent 72%),
+  radial-gradient(ellipse 38% 30% at 68% 76%,rgba(37,194,190,.13),transparent 72%),
+  radial-gradient(ellipse 28% 22% at 24% 84%,rgba(75,112,210,.15),transparent 72%),
+  conic-gradient(from 210deg at 52% 42%,transparent 0deg,rgba(115,139,255,.055) 48deg,transparent 105deg,rgba(79,214,206,.045) 175deg,transparent 250deg);
+ filter:blur(34px) saturate(125%)!important;
+ opacity:.95!important;
+ animation:portfolio-aurora-drift 32s ease-in-out infinite alternate!important;
+}
+.ambient-motion:after{
+ content:""!important;position:absolute!important;inset:0!important;
+ background-image:
+  radial-gradient(1px 1px at 8% 17%,rgba(225,233,255,.68) 50%,transparent 100%),
+  radial-gradient(1px 1px at 22% 72%,rgba(180,198,255,.58) 50%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 39% 31%,rgba(226,236,255,.58) 50%,transparent 100%),
+  radial-gradient(1px 1px at 61% 14%,rgba(187,203,255,.62) 50%,transparent 100%),
+  radial-gradient(1px 1px at 76% 62%,rgba(203,225,255,.56) 50%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 91% 36%,rgba(210,219,255,.6) 50%,transparent 100%),
+  linear-gradient(rgba(147,169,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(147,169,255,.045) 1px,transparent 1px)!important;
+ background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,72px 72px,72px 72px!important;
+ background-position:center!important;
+ opacity:.52!important;
+ mask-image:radial-gradient(ellipse at 50% 42%,#000 8%,rgba(0,0,0,.8) 52%,transparent 100%)!important;
+}
+.ambient-motion .volumetric-light{
+ inset:-22%!important;
+ background:conic-gradient(from 215deg at 50% 48%,transparent 0deg,rgba(105,133,255,.09) 42deg,transparent 88deg,rgba(67,208,203,.075) 154deg,transparent 218deg,rgba(155,113,255,.075) 286deg,transparent 360deg)!important;
+ filter:blur(54px)!important;
+ opacity:.78!important;
+ animation:portfolio-light-rotation 48s linear infinite!important;
+}
+.ambient-motion .ambient-blob{
+ filter:blur(100px) saturate(135%)!important;
+ opacity:.24!important;
+}
+.ambient-motion .ambient-blob.one{background:radial-gradient(circle,rgba(75,112,255,.72),transparent 68%)!important}
+.ambient-motion .ambient-blob.two{background:radial-gradient(circle,rgba(150,88,255,.58),transparent 70%)!important}
+.ambient-motion .ambient-blob.three{background:radial-gradient(circle,rgba(31,196,190,.48),transparent 70%)!important}
+.ambient-motion .ambient-orbit{
+ width:min(72vw,980px)!important;height:min(72vw,980px)!important;
+ border-color:rgba(160,180,255,.12)!important;
+ box-shadow:0 0 90px rgba(89,116,255,.055),inset 0 0 90px rgba(89,116,255,.035)!important;
+ opacity:.62!important;
+}
+.ambient-motion .ambient-orbit:before,
+.ambient-motion .ambient-orbit:after{
+ content:"";position:absolute;border:1px solid rgba(151,174,255,.09);
+ border-radius:50%;inset:8%;
+}
+.ambient-motion .ambient-orbit:after{inset:18%;border-color:rgba(87,210,204,.075)}
+.ambient-motion .ambient-particle{
+ width:2px!important;height:2px!important;
+ background:rgba(207,222,255,.88)!important;
+ box-shadow:0 0 8px 2px rgba(126,157,255,.36),0 0 20px rgba(111,143,255,.2)!important;
+}
+.ambient-motion .depth-orb{
+ filter:blur(2px) saturate(125%)!important;
+}
+@keyframes portfolio-aurora-drift{
+ 0%{transform:translate3d(-2%,1%,0) rotate(-2deg) scale(1)}
+ 50%{transform:translate3d(2%,-1%,0) rotate(2deg) scale(1.06)}
+ 100%{transform:translate3d(-1%,2%,0) rotate(-1deg) scale(1.025)}
+}
+@keyframes portfolio-light-rotation{
+ from{transform:rotate(0deg) scale(1.08)}
+ to{transform:rotate(360deg) scale(1.08)}
+}
+:root[data-theme="light"] .ambient-motion{
+ background:
+  radial-gradient(ellipse at 14% 18%,rgba(83,111,220,.13),transparent 34%),
+  radial-gradient(ellipse at 84% 12%,rgba(143,111,224,.11),transparent 32%),
+  radial-gradient(ellipse at 72% 78%,rgba(36,160,164,.08),transparent 36%),
+  linear-gradient(135deg,#eef1fa 0%,#f6f7fb 52%,#edf2f7 100%)!important;
+}
+:root[data-theme="light"] .ambient-motion:before{opacity:.55!important;filter:blur(42px) saturate(105%)!important}
+:root[data-theme="light"] .ambient-motion:after{
+ background-image:
+  radial-gradient(1px 1px at 8% 17%,rgba(69,87,140,.36) 50%,transparent 100%),
+  radial-gradient(1px 1px at 22% 72%,rgba(69,87,140,.3) 50%,transparent 100%),
+  radial-gradient(1px 1px at 39% 31%,rgba(69,87,140,.32) 50%,transparent 100%),
+  radial-gradient(1px 1px at 61% 14%,rgba(69,87,140,.3) 50%,transparent 100%),
+  radial-gradient(1px 1px at 76% 62%,rgba(69,87,140,.28) 50%,transparent 100%),
+  radial-gradient(1px 1px at 91% 36%,rgba(69,87,140,.3) 50%,transparent 100%),
+  linear-gradient(rgba(83,105,189,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(83,105,189,.055) 1px,transparent 1px)!important;
+ opacity:.42!important;
+}
+:root[data-theme="light"] .ambient-motion .ambient-particle{background:rgba(76,98,170,.7)!important;box-shadow:0 0 8px rgba(76,98,170,.22)!important}
+@media(max-width:700px){
+ .ambient-motion:before{filter:blur(48px)!important;opacity:.72!important}
+ .ambient-motion:after{background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,54px 54px,54px 54px!important;opacity:.34!important}
+ .ambient-motion .ambient-orbit{width:112vw!important;height:112vw!important}
+ .ambient-motion .volumetric-light{opacity:.48!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ambient-motion:before,.ambient-motion .volumetric-light{animation:none!important}
+}
