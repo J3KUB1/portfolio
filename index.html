@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b10"><meta name="description" content="Portfolio Kuby: projekty software, game development, narzędzia edukacyjne i technologie. Zobacz COLLECTR, EnergyRoom 3D i LogicLab."><meta name="color-scheme" content="dark light"><meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Kuba | Portfolio"><meta property="og:title" content="Kuba | Portfolio"><meta property="og:description" content="Wybrane projekty software, game development i technologie."><meta property="og:url" content="https://j3kub1.github.io/portfolio/"><meta property="og:locale" content="pl_PL"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Kuba | Portfolio"><meta name="twitter:description" content="Wybrane projekty software, game development i technologie.">
-<link rel="canonical" href="https://j3kub1.github.io/portfolio/"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b10'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23b4c3ff'%3EK.%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://api.github.com" crossorigin><title>Kuba | Portfolio</title>
+<link rel="canonical" href="https://j3kub1.github.io/portfolio/"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b10'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23b4c3ff'%3EK.%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://api.github.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><title>Kuba | Portfolio</title>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kuba | Portfolio","url":"https://j3kub1.github.io/portfolio/","inLanguage":"pl-PL","author":{"@type":"Person","name":"Kuba","url":"https://j3kub1.github.io/portfolio/","sameAs":["https://github.com/J3KUB1","https://www.instagram.com/agentx599/","https://www.linkedin.com/in/jakub-kaleta-542169421/"]}}</script>
 <style>
 :root{color-scheme:dark;--bg:#090b10;--panel:#10141c;--panel2:#141a24;--line:#ffffff12;--text:#eef0f4;--muted:#9299a7;--soft:#c5cad4;--accent:#a9b9ff;--green:#9dcbb8;--max:1120px}
@@ -622,6 +622,15 @@ body{font-size:15px;line-height:1.75;letter-spacing:-.018em}
 .ambient-motion .ambient-field{mix-blend-mode:screen}
 @media(max-width:700px){.ambient-motion .depth-orb{opacity:.22}.ambient-motion .ambient-field{filter:none}}
 @media(prefers-reduced-motion:reduce){.ambient-motion .depth-orb,.ambient-motion .displacement-band{display:none!important}.ambient-motion:before,.ambient-motion:after{transform:none!important}}
+
+/* Typography refresh: Space Grotesk display + DM Sans interface */
+:root{--font-body:"DM Sans",ui-sans-serif,system-ui,sans-serif;--font-display:"Space Grotesk","DM Sans",sans-serif}
+body{font-family:var(--font-body)}
+h1,h2,h3,.brand,.project h3,.heroaside strong{font-family:var(--font-display)}
+.hero h1{font-weight:600;letter-spacing:-.075em}
+.sectionhead h2,.about h2,.contact h2{font-weight:600;letter-spacing:-.055em}
+.project h3{font-weight:600;letter-spacing:-.045em}
+.navlinks,.button,.lang,.menu,.theme-toggle{font-family:var(--font-body)}
 </style></head>
 <body><a class="skip" href="#main" data-t="skip">Przejdź do treści</a>
 <header class="header"><nav class="wrap nav" aria-label="Główna nawigacja"><a class="brand" href="./">KUBA<span>.</span></a><div class="navlinks" id="navlinks"><a href="./#projects" data-t="navProjects">Projekty</a><a href="./#areas" data-t="navAreas">Obszary</a><a href="./#certifications" data-t="navCertifications">Certyfikaty</a><a href="./#about" data-t="navAbout">O mnie</a><a href="./#contact" data-t="navContact">Kontakt</a></div><div class="navright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Włącz jasny motyw" title="Włącz jasny motyw">☼</button><button class="lang" id="lang" type="button" aria-label="Zmień język na angielski">EN</button><a class="button" href="https://github.com/J3KUB1" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="menu" id="menu" type="button" aria-label="Otwórz menu" aria-controls="navlinks" aria-expanded="false">MENU</button></div></nav></header>
