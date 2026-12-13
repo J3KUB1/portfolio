@@ -938,3 +938,38 @@ $("themeToggle").addEventListener("click",()=>{localStorage.setItem("portfolio-t
  });
 })();
 </script></body></html>
+
+/* Portfolio visual-effects visibility and stacking fix */
+html{background:var(--bg)}
+body{background:transparent}
+body>*:not(.ambient-motion){position:relative;z-index:2}
+.ambient-motion{
+ position:fixed!important;inset:0!important;z-index:0!important;
+ display:block!important;visibility:visible!important;opacity:1!important;
+ overflow:hidden!important;pointer-events:none!important;
+}
+.ambient-motion:before{z-index:0!important;opacity:1!important}
+.ambient-motion .volumetric-light{z-index:1!important;opacity:.72!important}
+.ambient-motion .ambient-blob{z-index:2!important;display:block!important;visibility:visible!important;opacity:.2!important}
+.ambient-motion .ambient-orbit{z-index:3!important;display:block!important;visibility:visible!important;opacity:.58!important}
+.ambient-motion .ambient-particle{z-index:4!important;display:block!important;visibility:visible!important}
+.ambient-motion canvas.ambient-field{z-index:5!important;display:block!important;visibility:visible!important;opacity:.9!important;mix-blend-mode:screen}
+.ambient-motion:after{z-index:6!important;display:block!important;visibility:visible!important;opacity:.38!important}
+.ambient-motion .depth-orb{z-index:7!important;display:block!important;visibility:visible!important;opacity:.5!important}
+.ambient-motion .displacement-band{z-index:8!important}
+.hero h1 span{isolation:isolate}
+.hero h1 span:before,.hero h1 span:after{z-index:2}
+:root[data-theme="light"] .ambient-motion .ambient-field{opacity:.48!important;mix-blend-mode:multiply}
+:root[data-theme="light"] .ambient-motion:after{opacity:.24!important}
+@media(max-width:700px){
+ .ambient-motion .ambient-field{opacity:.48!important}
+ .ambient-motion .ambient-orbit{opacity:.32!important}
+ .ambient-motion .ambient-blob{opacity:.14!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ambient-motion:before,.ambient-motion .volumetric-light,.ambient-motion .ambient-blob,
+ .ambient-motion .ambient-orbit,.ambient-motion .ambient-particle,
+ .ambient-motion .depth-orb,.ambient-motion .displacement-band{animation:none!important}
+ .ambient-motion .ambient-particle{opacity:.18!important}
+ .ambient-motion .ambient-blob{filter:blur(70px)!important}
+}
