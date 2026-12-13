@@ -220,4 +220,4 @@ $("themeToggle").addEventListener("click",()=>{localStorage.setItem("portfolio-t
   if(document.hidden){clearTimeout(glitchTimer);layer.classList.remove("displacing")}
   else glitchTimer=setTimeout(glitch,12000);
  });
-})(););
+})();
