@@ -163,7 +163,7 @@ $("themeToggle").addEventListener("click",()=>{localStorage.setItem("portfolio-t
 (()=>{if(document.querySelector(".ambient-motion"))return;
  const layer=document.createElement("div");layer.className="ambient-motion";layer.setAttribute("aria-hidden","true");
  layer.innerHTML='<div class="volumetric-light"></div><canvas class="ambient-field"></canvas><div class="ambient-blob one"></div><div class="ambient-blob two"></div><div class="ambient-blob three"></div><div class="ambient-orbit"><i></i></div>';
- if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(max-width: 800px), (pointer: coarse)").matches){
   for(let i=0;i<16;i++){const p=document.createElement("i");p.className="ambient-particle";p.style.left=(5+Math.random()*90)+"%";p.style.top=(35+Math.random()*65)+"%";p.style.setProperty("--duration",(14+Math.random()*18)+"s");p.style.setProperty("--delay",(-Math.random()*24)+"s");layer.appendChild(p)}
  }
  document.body.prepend(layer);
@@ -207,6 +207,8 @@ $("themeToggle").addEventListener("click",()=>{localStorage.setItem("portfolio-t
  if(!layer||!canvas)return;
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,ctx=canvas.getContext("2d",{alpha:true});
  if(!ctx)return;
+ // Skip the continuously animated canvas on phones and touch-first devices.
+ if(matchMedia("(max-width: 800px), (pointer: coarse)").matches){canvas.style.display="none";return;}
  let w=0,h=0,dpr=1,nodes=[],drops=[],raf=0,last=0;
  let pointer={x:innerWidth*.5,y:innerHeight*.35,tx:innerWidth*.5,ty:innerHeight*.35};
  const chars="01アイウエオ<>/{}[]";
