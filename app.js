@@ -88,7 +88,7 @@ async function loadGithubActivity(){
    main.append(title,meta);card.append(repoLink,main,time);box.append(card);
   });
  }catch(error){const p=document.createElement("p");p.className="error";p.textContent=lang==="pl"?"Nie udało się pobrać aktywności.":"Could not load GitHub activity.";const a=document.createElement("a");a.href="https://github.com/J3KUB1?tab=activity";a.textContent=" GitHub ↗";p.append(a);box.replaceChildren(p)}
- finally{box.setAttribute("aria-busy","false")}
+ finally{box.dataset.loaded="true";box.setAttribute("aria-busy","false")}
 }
 function loadCredlyEmbed(){if(window.__credlyEmbedLoaded)return;window.__credlyEmbedLoaded=true;const script=document.createElement("script");script.src="https://cdn.credly.com/assets/utilities/embed.js";script.async=true;document.head.append(script)}
 function initDeferredContent(){
