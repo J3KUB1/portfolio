@@ -133,13 +133,10 @@ addEventListener("resize",()=>{if(innerWidth>620)closeMenu()},{passive:true});$(
  const spotlight=".project,.social-link,.repo,.skill,.detail-panel,.flow-card";
  document.addEventListener("pointermove",e=>{
   if(!fine)return;
-  const el=e.target.closest(spotlight);if(!el)return;
-  const r=el.getBoundingClientRect();el.style.setProperty("--spot-x",(e.clientX-r.left)+"px");el.style.setProperty("--spot-y",(e.clientY-r.top)+"px");
- },{passive:true});
- document.addEventListener("pointermove",e=>{
-  if(!fine)return;const b=e.target.closest(".button");if(!b)return;
-  const r=b.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height;
-  b.style.setProperty("--mag-x",(dx*4)+"px");b.style.setProperty("--mag-y",(dy*3)+"px");
+  const el=e.target.closest(spotlight);
+  if(el){const r=el.getBoundingClientRect();el.style.setProperty("--spot-x",(e.clientX-r.left)+"px");el.style.setProperty("--spot-y",(e.clientY-r.top)+"px")}
+  const b=e.target.closest(".button");
+  if(b){const r=b.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height;b.style.setProperty("--mag-x",(dx*4)+"px");b.style.setProperty("--mag-y",(dy*3)+"px")}
  },{passive:true});
  document.addEventListener("pointerout",e=>{
   const b=e.target.closest(".button");if(b&&!b.contains(e.relatedTarget)){b.style.setProperty("--mag-x","0px");b.style.setProperty("--mag-y","0px")}
@@ -203,7 +200,7 @@ addEventListener("resize",()=>{if(innerWidth>620)closeMenu()},{passive:true});$(
  resize();if(!reduce)raf=requestAnimationFrame(draw);
  // Occasional, restrained glitch on the hero accent word
  const word=document.querySelector(".hero h1 span");
- if(word){word.dataset.glitch=word.textContent.trim();if(!reduce){const trigger=()=>{word.classList.add("glitch-active");setTimeout(()=>word.classList.remove("glitch-active"),260)};word.addEventListener("pointerenter",trigger);const schedule=()=>{setTimeout(()=>{if(!document.hidden)trigger();schedule()},9000+Math.random()*7000)};schedule()}}
+ if(word){word.dataset.glitch=word.textContent.trim();if(!reduce){const trigger=()=>{word.classList.add("glitch-active");setTimeout(()=>word.classList.remove("glitch-active"),260)};word.addEventListener("pointerenter",trigger);let glitchTimer;const schedule=()=>{clearTimeout(glitchTimer);if(document.hidden)return;glitchTimer=setTimeout(()=>{trigger();schedule()},9000+Math.random()*7000)};document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(glitchTimer);else schedule()});schedule()}}
 })();
 
 
