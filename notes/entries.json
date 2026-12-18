@@ -1,0 +1,56 @@
+[
+  {
+    "id": "backup-integrity",
+    "project": "drivevault",
+    "category": "Data integrity",
+    "date": "2026-12-18",
+    "title": [
+      "Weryfikacja integralności kopii",
+      "Backup integrity verification"
+    ],
+    "problem": [
+      "Starsze manifesty kopii muszą pozostać zgodne z mechanizmami weryfikacji danych.",
+      "Older backup manifests need to remain compatible with integrity verification."
+    ],
+    "solution": [
+      "DriveVault zapisuje manifesty i wykorzystuje SHA-256 podczas odzyskiwania. Obsługa starszych manifestów zależy od dostępnych w nich danych integralności.",
+      "DriveVault uses manifests and SHA-256 during recovery. Support for older manifests depends on the integrity data they contain."
+    ]
+  },
+  {
+    "id": "event-deduplication",
+    "project": "sentinel-soc",
+    "category": "Monitoring",
+    "date": "2026-12-18",
+    "title": [
+      "Deduplikacja zdarzeń monitoringu",
+      "Monitoring event deduplication"
+    ],
+    "problem": [
+      "Powtarzane kolekcje zdarzeń mogą tworzyć duplikaty w lokalnym magazynie.",
+      "Repeated event collection can create duplicates in local storage."
+    ],
+    "solution": [
+      "SENTINEL SOC wykorzystuje fingerprinty SHA-256 do deduplikacji zdarzeń. Agenci przesyłają ograniczone partie telemetrii do lokalnego serwera.",
+      "SENTINEL SOC uses SHA-256 fingerprints to deduplicate events. Agents send bounded telemetry batches to the local server."
+    ]
+  },
+  {
+    "id": "circuit-state",
+    "project": "logiclab",
+    "category": "Simulation",
+    "date": "2026-12-18",
+    "title": [
+      "Stan sygnałów w symulatorze",
+      "Signal state in a simulator"
+    ],
+    "problem": [
+      "Zależności między sygnałami wymagają spójnej aktualizacji stanu obwodu.",
+      "Signal dependencies require consistent circuit state updates."
+    ],
+    "solution": [
+      "LogicLab łączy edytor elementów i połączeń z mechanizmem symulacji oraz narzędziami analizy, w tym tabelami prawdy.",
+      "LogicLab connects component and wire editing with simulation and analysis tools, including truth tables."
+    ]
+  }
+]

@@ -235,3 +235,6 @@ if __name__=="__main__":
     urls=[""]+["projects/"+p["id"]+"/" for p in projects]
     write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
     write("robots.txt","User-agent: *\nAllow: /\n\nSitemap: "+BASE+"sitemap.xml\n")
+
+    from enhance import enhance
+    enhance(projects, shell, tr, pair, write, BASE)
