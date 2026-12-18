@@ -63,9 +63,7 @@ input,select {border-radius:7px; padding:9px 12px; min-height:42px}
 .project-cover strong {font-size:clamp(26px,3.3vw,44px); font-weight:650; letter-spacing:-.06em; line-height:1; position:relative; z-index:1}
 .cover-index,.cover-category {color:#ced5e6; position:relative; z-index:1}
 .cover-drivevault {--cover-bg:#29374c}
-.cover-sentinel-soc {--cover-bg:#30384a}
 .cover-logiclab {--cover-bg:#37354d}
-.cover-collectr {--cover-bg:#42384d}
 .cover-energyroom-3d {--cover-bg:#284047}
 .cover-admin-toolbox {--cover-bg:#303b4e}
 .cover-logiclab::before,.cover-logiclab::after {border-radius:50%; transform:none}

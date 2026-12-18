@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 5 0 obj
-<< /Length 1143 >>
+<< /Length 933 >>
 stream
 BT /F1 11 Tf 48 790 Td 15 TL
 (Jakub Kaleta) Tj T*
@@ -28,12 +28,8 @@ BT /F1 11 Tf 48 790 Td 15 TL
 (Selected projects) Tj T*
 (DriveVault - In development) Tj T*
 (Windows backup and recovery application.) Tj T*
-(SENTINEL SOC - Local prototype) Tj T*
-(Local security event analysis and endpoint monitoring platform.) Tj T*
 (LogicLab - In development) Tj T*
 (Interactive digital logic circuit editor and simulator.) Tj T*
-(COLLECTR - Concept) Tj T*
-(A platform concept for designing and collecting physical cards.) Tj T*
 (EnergyRoom 3D - Team project) Tj T*
 (Educational visualization of energy consumption in 3D.) Tj T*
 (Admin Toolbox - Personal project) Tj T*
@@ -56,5 +52,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-1506
+1295
 %%EOF

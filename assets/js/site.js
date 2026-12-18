@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const legacy = new URLSearchParams(location.search).get("project");
-  if (legacy && ["collectr","energyroom-3d","logiclab","drivevault","sentinel-soc","admin-toolbox"].includes(legacy)) {
+  if (legacy && ["energyroom-3d","logiclab","drivevault","admin-toolbox"].includes(legacy)) {
     location.replace("projects/" + legacy + "/"); return;
   }
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
