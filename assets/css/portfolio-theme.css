@@ -1,0 +1,35 @@
+:root {
+  --bg:#090b10; --surface:#10141c; --raised:#171d29; --text:#eef0f4;
+  --muted:#a0a8b7; --line:#ffffff16; --accent:#a9b9ff; --ink:#11141b; --glow:#303b64;
+}
+:root[data-theme=light] {
+  --bg:#f4f5f8; --surface:#fff; --raised:#e8ebf3; --text:#171b25;
+  --muted:#596273; --line:#171d2b20; --accent:#5369bd; --ink:#fff; --glow:#cbd5f1;
+}
+body { position:relative; isolation:isolate; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 75% 4%,#7388d21c,transparent 36%),radial-gradient(ellipse at 8% 45%,#4c6a5a10,transparent 32%); }
+.ambient-field { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; opacity:.65; }
+:root[data-theme=light] .ambient-field { opacity:.2; }
+.wrap { width:min(1120px,calc(100% - 52px)); }
+.header { background:color-mix(in srgb,var(--bg) 85%,transparent); backdrop-filter:blur(20px); }
+.brand { font-size:20px; letter-spacing:-.07em; }
+.hero { position:relative; min-height:560px; padding-block:90px; grid-template-columns:1.15fr .85fr; gap:60px; }
+.hero h1 { font-size:clamp(58px,8vw,94px); line-height:.98; letter-spacing:-.08em; font-weight:650; }
+.hero-name { color:var(--accent); }
+.hero .lead { font-size:15px; line-height:1.9; max-width:540px; }
+.hero::after { content:""; position:absolute; width:40%; height:75%; right:2%; top:10%; background:radial-gradient(ellipse,#879bff15,transparent 70%); pointer-events:none; }
+.focus,.card,.panel { background:linear-gradient(145deg,var(--raised),var(--surface) 78%); box-shadow:0 12px 40px #00000012; }
+.focus { max-width:350px; width:100%; margin-left:auto; position:relative; z-index:1; }
+.focus-art { background:radial-gradient(ellipse at center,var(--glow),transparent 72%); }
+.card { border-radius:12px; }
+.card:hover { border-color:var(--accent); box-shadow:0 18px 50px #0003; }
+.schematic { background-color:var(--surface); background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),radial-gradient(ellipse at center,var(--glow),transparent 70%); }
+.primary { background:#e9ecf5; color:#11141b; }
+:root[data-theme=light] .primary { background:#202a45; color:white; }
+.section-title h2 { font-weight:630; letter-spacing:-.06em; }
+@media(max-width:760px) {
+  .wrap { width:calc(100% - 32px); }
+  .hero { min-height:auto; padding-block:45px; grid-template-columns:1fr; gap:24px; }
+  .hero h1 { font-size:clamp(48px,12vw,70px); }
+  .focus { max-width:none; }
+}

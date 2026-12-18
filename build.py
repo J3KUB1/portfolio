@@ -114,6 +114,8 @@ def shell(title, description, path, body, prefix=""):
 <link rel="icon" href="{prefix}assets/icons/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}assets/css/site.css">
 <link rel="stylesheet" href="{prefix}assets/css/motion.css">
+<link rel="stylesheet" href="{prefix}assets/css/portfolio-theme.css">
+<script src="{prefix}assets/js/ambient.js" defer></script>
 <script src="{prefix}assets/js/motion.js" defer></script>
 <script src="{prefix}assets/js/site.js" defer></script></head><body>
 <a class="skip" href="#main">{tr(pair("Przejdź do treści","Skip to content"))}</a>
@@ -154,7 +156,7 @@ def card(p, i):
 
 def home():
     hero = f'''<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><i class="dot"></i> JAKUB KALETA / PORTFOLIO</div>
-<h1>{tr(pair("Tworzę oprogramowanie. Rozwiązuję problemy.","Building software. Solving problems."))}</h1>
+<h1>{tr(pair("Cześć, jestem","Hello, I’m"))}<br><span class="hero-name">Kuba.</span></h1>
 <p class="lead">{tr(pair("Programista zainteresowany aplikacjami, game developmentem i systemami. Buduję projekty, które łączą praktykę z nauką.","Developer interested in software, game development and systems. I build projects that connect hands-on work with learning."))}</p>
 <div class="actions">{link("#projects",tr(pair("Projekty ↘","Projects ↘")),"primary")}{link(GH,"GitHub ↗","btn")}{link("assets/cv/jakub-kaleta.pdf",tr(pair("Pobierz CV ↓","Download CV ↓")),"btn")}</div></div>
 <aside class="focus"><div class="focus-art" aria-hidden="true"><div class="orb"></div></div><span class="eyebrow">CURRENT FOCUS</span>
