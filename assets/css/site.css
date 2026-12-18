@@ -1,6 +1,6 @@
 /* Base styles and layout */
-:root {color-scheme:dark; --bg:#0e1016; --surface:#171a23; --raised:#202431; --text:#f0f0f3; --muted:#a9adba; --accent:#b4c0ff; --line:#ffffff1a; --ink:#151a2b}
-:root[data-theme=light] {color-scheme:light; --bg:#f4f3ef; --surface:#fffefa; --raised:#e8e8f0; --text:#1d2330; --muted:#515969; --accent:#4056a6; --line:#20293b26; --ink:#fff}
+:root {color-scheme:dark; --bg:#080f0d; --surface:#101e16; --raised:#203e2e; --text:#e4f2e9; --muted:#9eb5a6; --accent:#39d587; --line:#b3f5cb26; --ink:#08170e; --chrome-top:#a0f4bd; --chrome-low:#39b971}
+:root[data-theme=light] {color-scheme:light; --bg:#e7f7ed; --surface:#f3fff6; --raised:#ccebd6; --text:#143b29; --muted:#406854; --accent:#167747; --line:#28664233; --ink:#fff; --chrome-top:#197b49; --chrome-low:#105c37}
 * {box-sizing:border-box}
 html {scroll-behavior:smooth; scroll-padding-top:88px}
 body {margin:0; background:var(--bg); color:var(--text); font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased}
@@ -62,3 +62,8 @@ input,select {min-height:42px; border:1px solid var(--line); border-radius:7px; 
 .text-link {color:var(--accent); text-decoration:underline; text-underline-offset:3px}
 .footer {border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; padding-block:24px; color:var(--muted); font-size:14px}
 [hidden] {display:none!important}
+
+/* Emerald chrome surfaces */
+.primary {background:linear-gradient(180deg,var(--chrome-top),var(--accent) 58%,var(--chrome-low)); color:var(--ink); border-color:transparent; box-shadow:inset 0 1px 0 #ffffff35}
+.primary:hover {color:var(--ink); filter:brightness(1.06)}
+.btn,.controls button {border-color:var(--line)}

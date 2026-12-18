@@ -18,6 +18,8 @@
   }
   function applyTheme() {
     document.documentElement.dataset.theme = theme;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = theme === "light" ? "#e7f7ed" : "#080f0d";
     $("theme").textContent = theme === "dark" ? "☼" : "☾";
   }
   $("language").onclick = () => { language = language === "pl" ? "en" : "pl"; save("portfolio-language", language); localize(); };

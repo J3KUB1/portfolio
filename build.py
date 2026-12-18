@@ -109,7 +109,7 @@ def shell(title, description, path, body, prefix=""):
 <link rel="canonical" href="{url}"><meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}"><meta property="og:site_name" content="Kuba Portfolio">
-<meta name="twitter:card" content="summary"><meta name="theme-color" content="#0E1016">
+<meta name="twitter:card" content="summary"><meta name="theme-color" content="#080f0d">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <link rel="icon" href="{prefix}assets/icons/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}assets/css/site.css">
@@ -160,7 +160,7 @@ def home():
 <h1>Jakub<br><span class="hero-name">Kaleta.</span></h1>
 <p class="lead">{tr(pair("Programista zainteresowany aplikacjami, game developmentem i systemami. Buduję projekty, które łączą praktykę z nauką.","Developer interested in software, game development and systems. I build projects that connect hands-on work with learning."))}</p>
 <div class="actions">{link("#projects",tr(pair("Projekty ↘","Projects ↘")),"primary")}{link(GH,"GitHub ↗","btn")}{link("assets/cv/jakub-kaleta.pdf",tr(pair("Pobierz CV ↓","Download CV ↓")),"btn")}</div></div>
-<figure class="hero-figure"><img src="assets/images/illustrations/system.svg" width="570" height="380" alt=""><figcaption><span>FIG. 00</span> {tr(pair("Schemat systemu","System diagram"))}</figcaption></figure></section>'''
+<figure class="hero-figure"><img class="hero-dark" src="assets/images/illustrations/system.svg" width="570" height="380" alt=""><img class="hero-light" src="assets/images/illustrations/system-light.svg" width="570" height="380" alt=""><figcaption><span>FIG. 00</span> {tr(pair("Ilustracja chromowana","Chrome illustration"))}</figcaption></figure></section>'''
     filters = ["All","Software","Game Development","Networking","Cybersecurity","3D & Visualization"]
     controls = f'''<div class="filters"><label>{tr(pair("Szukaj projektów","Search projects"))}<input id="search" type="search" placeholder="DriveVault…"></label>
 <label>{tr(pair("Kategoria","Category"))}<select id="category">''' + ''.join(f'<option value="{esc(x)}"'+(' data-pl="Wszystkie" data-en="All"' if x=="All" else '')+f'>{esc(x)}</option>' for x in filters) + f'''</select></label>

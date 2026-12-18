@@ -56,3 +56,12 @@ figcaption {display:flex; justify-content:space-between; gap:12px; margin-top:9p
   .hero .actions {gap:6px}
   .hero .actions a {padding:8px 10px; font-size:13px}
 }
+
+/* Chrome Digital · Deep Emerald Steel / Emerald Silver Light */
+.hero-figure img {width:100%; height:auto}
+.hero-figure .hero-light {display:none}
+:root[data-theme=light] .hero-figure .hero-dark {display:none}
+:root[data-theme=light] .hero-figure .hero-light {display:block}
+.hero-name {color:var(--accent)}
+.card,.panel,.note-card {background:var(--surface); border-color:var(--line)}
+.card:hover,.card:focus-within {border-color:var(--accent)}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="380" viewBox="0 0 570 380" role="img" aria-label="Emerald chrome illustration">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#38815a" stroke-opacity=".12"/></pattern>
+<linearGradient id="metal" x1="0" y1="0" x2=".22" y2="1"><stop stop-color="#f6fff8"/><stop offset=".18" stop-color="#82bd94"/><stop offset=".37" stop-color="#eaffef"/><stop offset=".48" stop-color="#57976b"/><stop offset=".52" stop-color="#39d587"/><stop offset=".65" stop-color="#dffff0"/><stop offset=".82" stop-color="#388357"/><stop offset="1" stop-color="#76be89"/></linearGradient>
+</defs>
+<rect width="570" height="380" fill="#d5efde"/><rect width="570" height="380" fill="url(#grid)"/>
+<g fill="none" stroke="#4d9b6b" stroke-opacity=".32"><path d="M52 190H518 M285 40V340"/><ellipse cx="285" cy="190" rx="211" ry="115" transform="rotate(-16 285 190)"/></g>
+<path d="M108 247c19-96 117-167 223-153 69 9 112 52 114 92 3 65-77 115-174 120-95 5-174-23-163-59Zm75-7c-5 25 39 42 92 39 61-4 113-34 109-66-4-28-42-47-87-44-51 2-103 33-114 71Z" fill="url(#metal)" fill-rule="evenodd" stroke="#377a51" stroke-width="2"/>
+<g fill="#39664b" font-family="monospace" font-size="11"><text x="22" y="28">J3KUB1 / CHROME</text><text x="22" y="357">FIG. 00</text><text x="445" y="357">SILVER</text></g>
+</svg>
