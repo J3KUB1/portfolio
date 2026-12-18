@@ -115,7 +115,6 @@ def shell(title, description, path, body, prefix=""):
 <link rel="stylesheet" href="{prefix}assets/css/site.css">
 <link rel="stylesheet" href="{prefix}assets/css/motion.css">
 <link rel="stylesheet" href="{prefix}assets/css/portfolio-theme.css">
-<script src="{prefix}assets/js/ambient.js" defer></script>
 <script src="{prefix}assets/js/motion.js" defer></script>
 <script src="{prefix}assets/js/site.js" defer></script></head><body>
 <a class="skip" href="#main">{tr(pair("Przejdź do treści","Skip to content"))}</a>
@@ -145,7 +144,8 @@ def visual(p):
     path = ROOT / "assets/images/projects" / p["id"] / "cover.webp"
     if path.exists():
         return f'<div class="visual"><img loading="lazy" src="{{PREFIX}}assets/images/projects/{p["id"]}/cover.webp" alt="{esc(p["name"])}"></div>'
-    return f'<div class="visual schematic" aria-hidden="true"><div class="diagram"><i></i><b></b><i></i></div><span>{esc(p["name"].upper())} / SYSTEM OVERVIEW</span></div>'
+    number = projects.index(p) + 1
+    return f'<div class="visual project-cover cover-{p["id"]}" aria-hidden="true"><span class="cover-index">{number:02} / 06</span><strong>{esc(p["name"])}</strong><span class="cover-category">{esc(" / ".join(p["category"]))}</span></div>'
 
 def card(p, i):
     return f'''<article class="card" data-category="{esc('|'.join(p['category']))}" data-name="{esc(p['name'])}">
@@ -159,8 +159,9 @@ def home():
 <h1>{tr(pair("Cześć, jestem","Hello, I’m"))}<br><span class="hero-name">Kuba.</span></h1>
 <p class="lead">{tr(pair("Programista zainteresowany aplikacjami, game developmentem i systemami. Buduję projekty, które łączą praktykę z nauką.","Developer interested in software, game development and systems. I build projects that connect hands-on work with learning."))}</p>
 <div class="actions">{link("#projects",tr(pair("Projekty ↘","Projects ↘")),"primary")}{link(GH,"GitHub ↗","btn")}{link("assets/cv/jakub-kaleta.pdf",tr(pair("Pobierz CV ↓","Download CV ↓")),"btn")}</div></div>
-<aside class="focus"><div class="focus-art" aria-hidden="true"><div class="orb"></div></div><span class="eyebrow">CURRENT FOCUS</span>
-<p>{tr(pair("Aplikacje desktopowe, monitorowanie systemów i narzędzia edukacyjne.","Desktop applications, system monitoring and educational tools."))}</p></aside></section>'''
+<aside class="focus"><div class="focus-top"><span class="eyebrow">{tr(pair("Na pierwszym planie","Featured project"))}</span><span class="focus-number">01 / 06</span></div>
+<a class="focus-project" href="projects/drivevault/index.html"><strong>DriveVault</strong><span aria-hidden="true">↗</span></a>
+<p>{tr(projects[0]["description"])}</p><div class="focus-bottom"><span>Python</span><span>Windows</span></div></aside></section>'''
     filters = ["All","Software","Game Development","Networking","Cybersecurity","3D & Visualization"]
     controls = f'''<div class="filters"><label>{tr(pair("Szukaj projektów","Search projects"))}<input id="search" type="search" placeholder="DriveVault…"></label>
 <label>{tr(pair("Kategoria","Category"))}<select id="category">''' + ''.join(f'<option value="{esc(x)}"'+(' data-pl="Wszystkie" data-en="All"' if x=="All" else '')+f'>{esc(x)}</option>' for x in filters) + f'''</select></label>
