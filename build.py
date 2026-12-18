@@ -113,6 +113,8 @@ def shell(title, description, path, body, prefix=""):
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <link rel="icon" href="{prefix}assets/icons/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}assets/css/site.css">
+<link rel="stylesheet" href="{prefix}assets/css/motion.css">
+<script src="{prefix}assets/js/motion.js" defer></script>
 <script src="{prefix}assets/js/site.js" defer></script></head><body>
 <a class="skip" href="#main">{tr(pair("Przejdź do treści","Skip to content"))}</a>
 <header class="header"><nav class="wrap nav" aria-label="Navigation">
