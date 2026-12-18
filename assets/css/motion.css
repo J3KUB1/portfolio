@@ -1,33 +1,18 @@
-@media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: rise-in .65s both; }
-  .hero-copy > :nth-child(2) { animation-delay: .08s; }
-  .hero-copy > :nth-child(3) { animation-delay: .16s; }
-  .hero-copy > :nth-child(4) { animation-delay: .24s; }
-  .focus { animation: rise-in .8s .15s both; }
-  .orb { animation: orb-drift 7s ease-in-out infinite; }
-  .focus-art { position: relative; }
-  .focus-art::after { content: ""; position: absolute; width: 140px; height: 140px; border: 1px solid var(--glow); border-radius: 50%; animation: halo 4s ease-out infinite; pointer-events: none; }
-  .motion-ready { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; transition-delay: var(--delay, 0ms); }
-  .motion-ready.in-view { opacity: 1; transform: translateY(0); }
-  .card.in-view:hover { transform: translateY(-5px); transition-delay: 0ms; }
-  .card .visual { position: relative; }
-  .card .visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, #a7e6b52b 50%, transparent 70%); transform: translateX(-120%); pointer-events: none; }
-  .card:hover .visual::after, .card:focus-within .visual::after { animation: sweep .7s ease-out; }
-  .card:hover .diagram i, .card:focus-within .diagram i { animation: node-pulse .65s ease-in-out; }
-  .card:hover .diagram i:last-child { animation-delay: .15s; }
-  .diagram b { transform-origin: left; }
-  .card:hover .diagram b { animation: connect .5s ease-out; }
-  .primary, .btn, .controls button { transition: transform .18s ease, background .18s ease, border-color .18s ease; }
-  .primary:hover, .btn:hover, .controls button:hover { transform: translateY(-2px); }
-  .primary:active, .btn:active, .controls button:active { transform: scale(.97); }
-  .navlinks a { position: relative; }
-  .navlinks a::after { content: ""; position: absolute; bottom: -5px; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
-  .navlinks a:hover::after, .navlinks a:focus-visible::after, .navlinks a[aria-current]::after { transform: scaleX(1); }
-  .scroll-progress { position: fixed; top: 0; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; z-index: 20; pointer-events: none; }
-  @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes orb-drift { 0%,100% { transform: rotate(-25deg) scale(1); } 50% { transform: rotate(0deg) scale(1.06); } }
-  @keyframes halo { 0% { opacity: .8; transform: scale(.75); } 85%,100% { opacity: 0; transform: scale(1.3); } }
-  @keyframes sweep { to { transform: translateX(120%); } }
-  @keyframes node-pulse { 50% { box-shadow: 0 0 16px var(--glow); background: var(--glow); } }
-  @keyframes connect { from { transform: scaleX(.2); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion:no-preference) {
+  .card,.btn,.primary,.controls button {transition:transform .18s ease,border-color .18s ease,background .18s ease}
+  .card:hover,.card:focus-within {border-color:var(--accent)}
+  .btn:hover,.primary:hover {transform:translateY(-2px)}
+  .navlinks a {position:relative}
+  .navlinks a::after {content:""; position:absolute; left:0; right:0; bottom:-5px; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .18s ease}
+  .navlinks a:hover::after,.navlinks a[aria-current]::after {transform:scaleX(1)}
+  .motion-ready {opacity:0; transform:translateY(12px); transition:opacity .4s ease,transform .4s ease}
+  .motion-ready.in-view {opacity:1; transform:none}
+  .scroll-progress {position:fixed; z-index:20; top:0; left:0; width:100%; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; pointer-events:none}
 }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important; animation:none!important; transition:none!important}
+}
+dialog.zoom-dialog {max-width:min(94vw,1100px); max-height:94vh; padding:14px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--text)}
+.zoom-dialog::backdrop {background:#080a10c9}
+.zoom-dialog img {display:block; max-width:100%; max-height:75vh; width:auto; height:auto}
+.zoom-dialog button {display:flex; margin:0 0 10px auto}

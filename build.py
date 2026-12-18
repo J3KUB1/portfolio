@@ -28,6 +28,18 @@ projects = [
       pair("Starsze manifesty wymagają zgodności z nowymi mechanizmami integralności.", "Older manifests need compatibility with newer integrity checks."),
       pair("Walidacja instalatora, GUI i usługi na Windows pozostaje do wykonania.", "Installer, GUI and service validation on Windows remains outstanding."),
       pair("Projekt własny. Zakres opisany na podstawie dokumentacji projektu.", "Personal project. Scope is based on project documentation.")),
+    project("sentinel-soc", "SENTINEL SOC", ["Cybersecurity", "Networking"], pair("Prototyp lokalny", "Local prototype"),
+      pair("Lokalna platforma analizy zdarzeń bezpieczeństwa i monitorowania hostów.", "Local security event analysis and endpoint monitoring platform."),
+      pair("Zdarzenia z wielu hostów wymagają wspólnego miejsca do analizy i przeglądu.", "Events from multiple hosts need a shared place for review and analysis."),
+      [pair("Agenci Windows i Linux oraz rejestr hostów", "Windows and Linux agents and endpoint registry"),
+       pair("Agent Groups i Collection Policies stosowane przy uwierzytelnionym zgłoszeniu", "Agent Groups and Collection Policies applied at authenticated check-in"),
+       pair("Dashboard, reguły detekcji i obsługa incydentów", "Dashboard, detection rules and incident tracking"),
+       pair("Inwentaryzacja, kontrola integralności i odczytowe kontrole konfiguracji", "Inventory, file integrity and read-only configuration checks")],
+      ["Python", "FastAPI", "SQLite", "HTTPS"],
+      pair("Agenci zbierają ograniczoną telemetrię i przesyłają ją przez HTTPS do lokalnego serwera. Panel administracyjny działa na loopback; dane są przechowywane w SQLite.", "Agents send bounded telemetry over HTTPS to a local server. Administration is loopback-only and data is stored in SQLite."),
+      pair("Powtarzane kolekcje wymagają deduplikacji zdarzeń za pomocą fingerprintów SHA-256.", "Repeated collection requires event deduplication using SHA-256 fingerprints."),
+      pair("Dalsza walidacja działania agentów w różnych środowiskach i przy różnych uprawnieniach.", "Further validation across environments and permission levels."),
+      pair("Projekt własny, rozwijany jako lokalna platforma badawcza.", "Personal project developed as a local platform.")),
     project("logiclab", "LogicLab", ["Software"], pair("W rozwoju", "In development"),
       pair("Interaktywny edytor i symulator układów logicznych.", "Interactive digital logic circuit editor and simulator."),
       pair("Projektowanie układów wymaga czytelnego połączenia edycji z obserwacją sygnałów.", "Circuit design benefits from combining editing with signal inspection."),
@@ -40,6 +52,17 @@ projects = [
       pair("Zależności między sygnałami wymagają spójnej aktualizacji stanu obwodu.", "Signal dependencies require consistent circuit state updates."),
       pair("Rozwój narzędzi edukacyjnych i weryfikacja kolejnych układów.", "Extend learning tools and validate more circuits."),
       pair("Projekt własny.", "Personal project.")),
+    project("collectr", "COLLECTR", ["Software"], pair("Koncepcja", "Concept"),
+      pair("Koncepcja platformy do projektowania i kolekcjonowania fizycznych kart.", "A platform concept for designing and collecting physical cards."),
+      pair("Fizyczne karty potrzebują sposobu identyfikacji i powiązania z kolekcją.", "Physical cards need a way to identify them and connect them to collections."),
+      [pair("Projektowanie kart i przygotowanie do druku", "Card design and print preparation"),
+       pair("Unikalne kody i kolekcje użytkowników", "Unique codes and user collections"),
+       pair("Narzędzia dla twórców", "Creator tools")],
+      ["Product design"],
+      pair("Koncepcja łączy projekt karty, kod identyfikacyjny i kolekcję cyfrową.", "The concept connects card design, an identifier and a digital collection."),
+      pair("Projekt zakłada powiązanie fizycznego egzemplarza z jego cyfrowym wpisem.", "The concept links a physical item to its digital record."),
+      pair("Do potwierdzenia pozostają zakres implementacji i materiały demonstracyjne.", "Implementation scope and demonstration materials remain to be confirmed."),
+      pair("Koncepcja projektu własnego.", "Personal project concept.")),
     project("energyroom-3d", "EnergyRoom 3D", ["3D & Visualization", "Game Development"], pair("Projekt zespołowy", "Team project"),
       pair("Edukacyjna wizualizacja zużycia energii w środowisku 3D.", "Educational visualization of energy consumption in 3D."),
       pair("Zużycie energii, koszt i emisje są łatwiejsze do omówienia w kontekście wizualnym.", "A visual context helps explain energy consumption, cost and emissions."),
@@ -86,7 +109,7 @@ def shell(title, description, path, body, prefix=""):
 <link rel="canonical" href="{url}"><meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}"><meta property="og:site_name" content="Kuba Portfolio">
-<meta name="twitter:card" content="summary"><meta name="theme-color" content="#101412">
+<meta name="twitter:card" content="summary"><meta name="theme-color" content="#0E1016">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 <link rel="icon" href="{prefix}assets/icons/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}assets/css/site.css">
@@ -116,13 +139,14 @@ def section(id, number, title, content):
 def tags(items):
     return '<div class="tags">' + ''.join('<span>'+esc(x)+'</span>' for x in items) + '</div>'
 
+def illustration(p, prefix=""):
+    return f'<figure class="project-figure"><a href="{prefix}assets/images/illustrations/{p["id"]}.svg" data-zoom><img src="{prefix}assets/images/illustrations/{p["id"]}.svg" width="480" height="210" alt="{esc(p["name"])} — schematic illustration"></a><figcaption>{tr(pair("Ilustracja schematyczna","Schematic illustration"))}</figcaption></figure>'
+
 def visual(p):
-    # Abstract diagrams describe structure, and never impersonate a screenshot.
     path = ROOT / "assets/images/projects" / p["id"] / "cover.webp"
     if path.exists():
-        return f'<div class="visual"><img loading="lazy" src="{{PREFIX}}assets/images/projects/{p["id"]}/cover.webp" alt="{esc(p["name"])}"></div>'
-    number = projects.index(p) + 1
-    return f'<div class="visual project-cover cover-{p["id"]}" aria-hidden="true"><span class="cover-index">{number:02} / 04</span><strong>{esc(p["name"])}</strong><span class="cover-category">{esc(" / ".join(p["category"]))}</span></div>'
+        return f'<div class="visual"><img loading="lazy" src="{{PREFIX}}assets/images/projects/{p["id"]}/cover.webp" width="480" height="210" alt="{esc(p["name"])}"></div>'
+    return f'<div class="visual"><img loading="lazy" src="assets/images/illustrations/{p["id"]}.svg" width="480" height="210" alt=""></div>'
 
 def card(p, i):
     return f'''<article class="card" data-category="{esc('|'.join(p['category']))}" data-name="{esc(p['name'])}">
@@ -133,13 +157,11 @@ def card(p, i):
 
 def home():
     hero = f'''<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><i class="dot"></i> JAKUB KALETA / PORTFOLIO</div>
-<h1>{tr(pair("Cześć, jestem","Hello, I’m"))}<br><span class="hero-name">Kuba.</span></h1>
+<h1>Jakub<br><span class="hero-name">Kaleta.</span></h1>
 <p class="lead">{tr(pair("Programista zainteresowany aplikacjami, game developmentem i systemami. Buduję projekty, które łączą praktykę z nauką.","Developer interested in software, game development and systems. I build projects that connect hands-on work with learning."))}</p>
 <div class="actions">{link("#projects",tr(pair("Projekty ↘","Projects ↘")),"primary")}{link(GH,"GitHub ↗","btn")}{link("assets/cv/jakub-kaleta.pdf",tr(pair("Pobierz CV ↓","Download CV ↓")),"btn")}</div></div>
-<aside class="focus"><div class="focus-top"><span class="eyebrow">{tr(pair("Na pierwszym planie","Featured project"))}</span><span class="focus-number">01 / 04</span></div>
-<a class="focus-project" href="projects/drivevault/index.html"><strong>DriveVault</strong><span aria-hidden="true">↗</span></a>
-<p>{tr(projects[0]["description"])}</p><div class="focus-bottom"><span>Python</span><span>Windows</span></div></aside></section>'''
-    filters = ["All","Software","Game Development","Networking","3D & Visualization"]
+<figure class="hero-figure"><img src="assets/images/illustrations/system.svg" width="570" height="380" alt=""><figcaption><span>FIG. 00</span> {tr(pair("Schemat systemu","System diagram"))}</figcaption></figure></section>'''
+    filters = ["All","Software","Game Development","Networking","Cybersecurity","3D & Visualization"]
     controls = f'''<div class="filters"><label>{tr(pair("Szukaj projektów","Search projects"))}<input id="search" type="search" placeholder="DriveVault…"></label>
 <label>{tr(pair("Kategoria","Category"))}<select id="category">''' + ''.join(f'<option value="{esc(x)}"'+(' data-pl="Wszystkie" data-en="All"' if x=="All" else '')+f'>{esc(x)}</option>' for x in filters) + f'''</select></label>
 <label>{tr(pair("Sortowanie","Sort"))}<select id="sort"><option value="featured" data-pl="Wybrane" data-en="Featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option></select></label></div>'''
@@ -179,7 +201,7 @@ def detail(p, i):
     body = '<div class="wrap detail"><div class="detail-heading">'+link(pre+"index.html#projects",tr(pair("← Wróć do portfolio","← Back to portfolio")),"text-link")+f'<p class="eyebrow">PROJECT / 0{i+1}</p><h1>{esc(p["name"])}</h1><p class="lead">{tr(p["description"])}</p>'
     if p["public"]:
         body += link(GH+"/"+p["public"],"GitHub ↗","btn")
-    body += '</div><div class="detail-grid">'
+    body += '</div>' + illustration(p, pre) + '<div class="detail-grid">'
     for n,(title,copy) in enumerate(sections):
         body += f'<section class="panel"><span class="eyebrow">{n+1:02}</span><h2>{tr(title)}</h2>'
         if copy:

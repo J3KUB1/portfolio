@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="380" viewBox="0 0 570 380" role="img" aria-label="Abstract system architecture diagram">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#aab5d0" stroke-opacity=".09"/></pattern></defs>
+<rect width="570" height="380" fill="#171c28"/><rect width="570" height="380" fill="url(#grid)"/>
+<g fill="none" stroke="#9cb6ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 200H110L150 160H220M50 220H110L150 260H220M340 160H408L448 200H520M340 260H408L448 220H520" opacity=".8"/>
+<path d="M220 130H340V290H220Z M230 140H330V280H230Z" fill="#202738"/>
+<path d="M245 172H315M245 188H300M245 204H312M245 220H287M245 236H305" opacity=".7"/>
+<path d="M150 80H410M150 73V87M410 73V87M190 330H370M190 323V337M370 323V337" opacity=".5"/>
+<rect x="28" y="186" width="66" height="48" rx="5" fill="#202738"/><text x="61" y="214" text-anchor="middle" fill="#dce4f7" stroke="none" font-family="monospace" font-size="12">IN</text><rect x="472" y="186" width="70" height="48" rx="5" fill="#202738"/><text x="507" y="214" text-anchor="middle" fill="#dce4f7" stroke="none" font-family="monospace" font-size="12">OUT</text>
+<g fill="#c5d3ff" stroke="none" font-family="monospace" font-size="11"><text x="150" y="69">01 / SYSTEM</text><text x="190" y="350">MODULE  /  001</text></g></g></svg>

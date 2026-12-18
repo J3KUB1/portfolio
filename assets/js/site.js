@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const legacy = new URLSearchParams(location.search).get("project");
-  if (legacy && ["energyroom-3d","logiclab","drivevault","admin-toolbox"].includes(legacy)) {
+  if (legacy && ["collectr","energyroom-3d","logiclab","drivevault","sentinel-soc","admin-toolbox"].includes(legacy)) {
     location.replace("projects/" + legacy + "/"); return;
   }
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -60,7 +60,7 @@
             item.textContent = event.type + " · " + event.repo.name + " · " + new Date(event.created_at).toLocaleDateString(language);
             activity.append(item);
           });
-          $("activity").append(activity);
+          $("activity").after(activity);
         }
       } catch {}
     };
