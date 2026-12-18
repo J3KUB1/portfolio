@@ -64,19 +64,18 @@ button:active:not(:disabled),.primary:active,.btn:active {transform:translateY(1
   a {text-decoration:underline}
 }
 
-@media(min-width:950px) {
-  #grid .card:first-child,#grid .card:last-child {grid-column:1 / -1}
-  #grid .card:first-child .card-link,#grid .card:last-child .card-link {
-    display:grid; grid-template-columns:1fr 1fr; align-items:center;
-  }
-  #grid .card:first-child .visual,#grid .card:last-child .visual {border-bottom:0}
-  #grid .card:last-child .visual {order:2}
-  #grid .card:first-child .card-tags,#grid .card:last-child .card-tags {padding-top:0}
-  #grid .card:first-child .quick-open,#grid .card:last-child .quick-open {margin-top:0}
-}
-
 #command-open svg {fill:none}
 .navlinks a[aria-current] {color:var(--accent)}
 @media print {
   .architecture-flow img,.project-figure img,.hero-figure img {max-width:100%; break-inside:avoid}
+}
+
+/* Text-only project cards */
+#grid .card-body {padding:22px 22px 10px}
+#grid .card-tags {padding:0 22px 12px}
+#grid .quick-open {margin:0 22px 20px}
+@media(max-width:760px) {
+  #grid .card-body {padding:16px 16px 8px}
+  #grid .card-tags {padding:0 16px 10px}
+  #grid .quick-open {margin:0 16px 16px}
 }

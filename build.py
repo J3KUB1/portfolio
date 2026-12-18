@@ -142,15 +142,9 @@ def tags(items):
 def illustration(p, prefix=""):
     return f'<figure class="project-figure"><a href="{prefix}assets/images/illustrations/{p["id"]}.svg" data-zoom><img src="{prefix}assets/images/illustrations/{p["id"]}.svg" width="480" height="210" alt="{esc(p["name"])} — schematic illustration"></a><figcaption>{tr(pair("Ilustracja schematyczna","Schematic illustration"))}</figcaption></figure>'
 
-def visual(p):
-    path = ROOT / "assets/images/projects" / p["id"] / "cover.webp"
-    if path.exists():
-        return f'<div class="visual"><img loading="lazy" src="{{PREFIX}}assets/images/projects/{p["id"]}/cover.webp" width="480" height="210" alt="{esc(p["name"])}"></div>'
-    return f'<div class="visual"><img loading="lazy" src="assets/images/illustrations/{p["id"]}.svg" width="480" height="210" alt=""></div>'
-
 def card(p, i):
     return f'''<article class="card" data-category="{esc('|'.join(p['category']))}" data-name="{esc(p['name'])}">
-<a class="card-link" href="projects/{p['id']}/index.html">{visual(p).replace('{PREFIX}', '')}
+<a class="card-link" href="projects/{p['id']}/index.html">
 <div class="card-body"><div class="card-meta"><span>0{i+1} / PROJECT</span>{tr(p['status'])}</div>
 <h3>{esc(p['name'])} <span>↗</span></h3><p>{tr(p['description'])}</p></div></a>
 <div class="card-tags">{tags(p['tech'])}</div></article>'''

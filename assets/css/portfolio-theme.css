@@ -11,7 +11,6 @@ figcaption {display:flex; justify-content:space-between; gap:12px; margin-top:9p
 .section-title {display:flex; flex-direction:column; gap:4px}
 .card {display:flex; flex-direction:column}
 .card-link {flex:1}
-.card .visual {border-bottom:1px solid var(--line)}
 .card h3 {display:flex; align-items:center; justify-content:space-between; gap:12px}
 .card h3 span {font-size:20px}
 .panel {border-radius:8px}
